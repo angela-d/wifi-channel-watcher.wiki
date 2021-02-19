@@ -1,0 +1,27 @@
+## Customizing
+**Caveat:** When running via cron, you need to import your display environment, or the notification will never show.
+
+
+_Config options are generated after first run and kept in `~/.config/wifi-channel-watcher/config.conf`_
+
+Config variables:
+
+- **DISPLAY_CHANNEL_BSSID** = Turn the BSSID, bars and manufacturer info on or off
+  - `1` = maximum detail
+  - `0` = only active channel count (besides yourself) is displayed
+- **MAC_LIST** = (optional) Specify a local cache of the [standards-oui.ieee.org](standards-oui.ieee.org) list, if you don't want your machines pulling it from the web
+  - Example value: `http://company.example.com/mac.txt`
+  - `""` = Pulled from the web and cached for later use
+- **AP_LIST** = (optional) Reference a list of internal access points by their BSSID; assign custom, friendly names
+  - Two columns, tab separated; with colons `:` stripped
+  - See [arrays.txt](arrays.txt) for example usage
+  - Example value: `http://company.example.com/arrays.txt`
+- **INTERNAL_CHECK** = (optional) An internal resource on your private network, not accessible to the internet that's used to determine whether or not to use internal lists, or pull a list off the web for caching
+  - Example value: `print.example.com`
+- Custom icon: default image is from [OieIcons](https://www.pling.com/p/1299058/), you can add your own by replacing **icon.svg**:
+  - Main folder (see [icon.svg](icon.svg))
+  - After first run, the icon is copied to: `~/.config/wifi-channel-watcher/icon.svg` -- this is the one you'd want to replace for an immediate change; otherwise, the icon in the root directory only copies over once the `~/.config/wifi-channel-watcher/` folder isn't detected
+  - Overall text, image and appearance of the notification will vary depending on what desktop theme you're using
+- **DEBUG** = Will be noisy when set to `1`, after testing, set back to `0`
+- **DEBUG_PATH** = Path for the debug output to write to
+- **CACHE_DIR** = Don't modify, unless you moved where the cache directory is stored.  Incorrectly setting this value will cause stuff to break
