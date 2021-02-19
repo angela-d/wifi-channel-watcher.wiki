@@ -25,3 +25,75 @@ Config variables:
 - **DEBUG** = Will be noisy when set to `1`, after testing, set back to `0`
 - **DEBUG_PATH** = Path for the debug output to write to
 - **CACHE_DIR** = Don't modify, unless you moved where the cache directory is stored.  Incorrectly setting this value will cause stuff to break
+
+***
+### For systemd installations
+Adjusting the frequency of the scans
+1. Edit the following timer
+```bash
+pico ~/.config/systemd/user/wifiwatcher.timer
+```
+
+2. Find the line:
+```bash
+OnUnitActiveSec=10m
+```
+Change `10m` to your desired threshold.  Default: 10 minutes
+
+3. Reload the timer to take effect
+```bash
+systemctl --user daemon-reload
+```
+
+***
+
+
+### Info
+If at any time you want to monitor the status of the systemd service or timer:
+
+- How much time until the next trigger
+```text
+   wifiwatcher.timer - Run wifi watcher every 10 min
+   Loaded: loaded (/home/angela/.config/systemd/user/wifiwatcher.timer; enabled; vendor preset: enabled)
+   Active: active (waiting) since Thu 2021-02-18 21:31:07 CST; 30min ago
+  Trigger: Thu 2021-02-18 22:03:01 CST; 54s left
+```
+^ 54s until the next scan
+
+```bash
+systemctl --user status wifiwatcher.timer
+```
+
+
+- Check the service status
+```text
+   wifiwatcher.service - Wifi channel watcher
+   Loaded: loaded (/home/angela/.config/systemd/user/wifiwatcher.service; enabled; vendor preset: enabled)
+   Active: inactive (dead) since Thu 2021-02-18 22:03:21 CST; 2min 0s ago
+  Process: 343 ExecStart=/storage/wifi-channel-watcher/channel-watch (code=exited, status=0/SUCCESS)
+ Main PID: 343 (code=exited, status=0/SUCCESS)
+
+```
+```bash
+systemctl --user status wifiwatcher
+```
+
+- Restart the timer
+```bash
+systemctl --user restart wifiwatcher.timer
+```
+
+- Restart the service
+```bash
+systemctl --user restart wifiwatcher
+```
+
+- Stop the timer
+```bash
+systemctl --user stop wifiwatcher.timer
+```
+
+- Stop the service
+```bash
+systemctl --user stop wifiwatcher
+```
