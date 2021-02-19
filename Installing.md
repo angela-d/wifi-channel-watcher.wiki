@@ -1,3 +1,18 @@
+## Dependencies / Pre-install Requirements
+- [**libnotify-bin**](https://packages.debian.org/buster/libnotify-bin) (notify-send) - Sends the desktop notifications
+- [**network-manager**](https://packages.debian.org/buster/network-manager) (nmcli)- Wifi scanning without requiring elevation; this is *Gnome-based*
+- [**iw**](https://packages.debian.org/buster/iw) - Some overlap with nmcli, is used to obtain info about your SSID to check the channel before handoff to nmcli
+
+    - Should work in non-Linux based systems with network-manager & libnotify-bin, but untested
+
+
+  - Install dependencies on a Debian-based system:
+  ```bash
+  sudo apt install libnotify-bin network-manager iw
+  ```
+
+***
+
 ## Option 1: Most cross-platform support
 *(won't run properly via cron without importing user display env, or having an active session)*
 ```bash
