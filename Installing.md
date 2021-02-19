@@ -35,4 +35,35 @@ cd wifi-channel-watcher && ./channel-watcher
   - This will create a **systemd *user* service** (root not required)
   - Additionally, a timer service will be created (systemd style cron)
 
+Terminal output during an install:
+> 
+> Created /home/angela/.config/wifi-channel-watcher/ (first run)
+> 
+> Set cache directory
+> 
+> Checking for systemd...
+> 
+> Found.  Creating systemd service directory...
+> 
+> Unit file added.
+> 
+> Timer file added.
+> 
+> Modifying the path to this script (you'll need to modify the service file if you move the repo on your system)...
+> 
+> 	/storage/wifi-channel-watcher/channel-watch
+> Enabling service...
+> 
+> Created symlink /home/angela/.config/systemd/user/default.target.wants/wifiwatcher.service → /home/angela/.config/systemd> /user/wifiwatcher.service.
+> 
+> Enabling scheduler (default every 10min, see wiki for adjusting)
+> 
+> Created symlink /home/angela/.config/systemd/user/timers.target.wants/wifiwatcher.timer → /home/angela/.config/systemd/user/wifiwatcher.timer.
+> 
+> Starting services...
+> 
+> Service setup complete!
+
+
+
 That's it!
