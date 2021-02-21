@@ -1,4 +1,3 @@
-## Troubleshooting
 - This script will **not** work if you're on an ethernet-only machine.
 - If you're in a headless environment, you will have to customize the script, it's original intent was for a graphical notification
 
