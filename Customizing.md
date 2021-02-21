@@ -1,4 +1,3 @@
-## Customizing
 **Caveat:** When running via cron, you need to import your display environment, or the notification will never show.
 
 
