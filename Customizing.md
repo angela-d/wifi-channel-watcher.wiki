@@ -24,6 +24,7 @@ Config variables:
 - **DEBUG** = Will be noisy when set to `1`, after testing, set back to `0`
 - **DEBUG_PATH** = Path for the debug output to write to
 - **CACHE_DIR** = Don't modify, unless you moved where the cache directory is stored.  Incorrectly setting this value will cause stuff to break
+- **SUGGEST_CHANNEL** = If you want a better channel to be suggested, set this to `1`
 
 ***
 ### For systemd installations
