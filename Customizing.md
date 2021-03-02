@@ -26,6 +26,7 @@ Config variables:
   - Example value: `/home/angela/Desktop/debug.txt`
 - **CACHE_DIR** = Don't modify, unless you moved where the cache directory is stored.  Incorrectly setting this value will cause stuff to break
 - **SUGGEST_CHANNEL** = If you want a better channel to be suggested, set this to `1`
+- **THRESHOLD** = How many are on your channel (excluding you), in order for you to get a notification -- if you find you're getting a lot of notifications, you're in a congested area and may want to set this higher
 
 ***
 ### For systemd installations
