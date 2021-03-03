@@ -1,6 +1,8 @@
 ## Dependencies / Pre-install Requirements
 - [**libnotify-bin**](https://packages.debian.org/buster/libnotify-bin) (notify-send) - Sends the desktop notifications
 - [**network-manager**](https://packages.debian.org/buster/network-manager) (nmcli)- Wifi scanning without requiring elevation; this is *Gnome-based*
+    - Minimum version: nmcli 1.14: `nmcli --version`
+    - Recommended version: nmcli 1.30.0
 - [**iw**](https://packages.debian.org/buster/iw) - Some overlap with nmcli, is used to obtain info about your SSID to check the channel before handoff to nmcli
 
     - Should work in non-Linux based systems with network-manager & libnotify-bin, but untested
