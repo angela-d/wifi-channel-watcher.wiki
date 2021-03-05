@@ -44,3 +44,18 @@ Note that if you bond channels, you will effectively be occupying the greater/mu
 Some firmwares have a [bug](https://github.com/diederikdehaas/rtl8814AU/issues/19)? ([or purposeful exclusion?](https://dev.archive.openwrt.org/ticket/10136.html)) and you may find you can't change your router to channel 161 or 165.
 
 Some IOT devices also will not connect to channels on these frequencies, so be sure to adjust your channel options to suit your environment.
+
+## On an empty channel and wifi still sucks?
+Check your TX / transmit power rate.  Most routers & access points default to maximum power and in most cases, you never need that much strength unless you've got a lot of obstructions or area to cover.
+
+Experiment and see what's best for your environment:
+- Set your TX power to 0 dBm (1 mW)
+- Go to the farthest part of your dwelling and see if you still have stable wifi; if not, increase it an option or two and repeat
+
+**Pro tip**
+
+Companies like Google, Apple and Mozilla collect wifi information (device MAC address) and use it to triangulate user geo-location *and* activity (who's nearby, who you've connected to -- your acquaintances, work, etc.).. you can learn a lot about a person's habits based on what access points their phone sees when they go about their daily business.  With your router transmitting it's lowest needed strength, you're much less likely to have your router broadcast loudly enough to where passer-by's can pick up its signal and phone home to the mothership and assist in such invasiveness. (Mozilla collection is much less nefariously-collected, but most users that utilize it don't realize what or how it's collecting).
+
+Opt out:
+- [Mozilla Opt Out form](https://location.services.mozilla.com/optout)
+- [PCWorld article detailing the collection behavior](https://www.pcworld.com/article/205062/After_Google_Incident_WiFi_Data_Collection_Goes_on.html)
