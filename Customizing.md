@@ -28,6 +28,13 @@ Config variables:
 - **SUGGEST_CHANNEL** = If you want a better channel to be suggested, set this to `1`
 - **THRESHOLD** = How many are on your channel (excluding you), in order for you to get a notification -- if you find you're getting a lot of notifications, you're in a congested area and may want to set this higher
 
+Channels note: Not every channel works for every device.  See [Channel Suggestions wiki](https://github.com/angela-d/wifi-channel-watcher/wiki/Channel-Suggestions) for more info.
+
+- **CHANNELS_5G** = What 5GHz channels you want to consider
+- **IGNORE_5G** = While using 5GHz; the channels you want to ignore (this should include all 2GHz channels, as well as any 5GHz that may have incompatibilities in your environment)
+- **CHANNELS_2G** = What 2GHz channels you want to consider
+- **IGNORE_2G** = While using 2GHz; the channels you want to ignore (this should include all 5GHz channels, as well as any 2GHz you might also want to ignore, like channels 12 and 13 for US users)
+
 ***
 ### For systemd installations
 Adjusting the frequency of the scans
